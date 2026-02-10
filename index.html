@@ -64,7 +64,7 @@
     <div class="max-w-2xl mx-auto">
         <!-- ヘッダー -->
         <div class="text-center mb-10">
-            <h1 class="text-4xl font-bold text-gray-800 mb-2">🌟 協賛パートナー大募集！</h1>
+            <h1 class="text-4xl font-bold text-gray-800 mb-2">協賛パートナー大募集！</h1>
             <p class="text-gray-600">あなたの応援が、私たちの力になります！</p>
         </div>
 
@@ -173,7 +173,6 @@
         const benefitText = document.getElementById('benefitText');
         const UNIT_PRICE = 5000;
 
-        // 1-100口のオプション生成
         for (let i = 1; i <= 100; i++) {
             const opt = document.createElement('option');
             opt.value = i;
@@ -186,7 +185,6 @@
             const total = units * UNIT_PRICE;
             totalPriceEl.textContent = total.toLocaleString() + '円';
 
-            // 特典ロジック
             let benefit = "";
             if (units >= 10) {
                 benefit = "10口以上：プラチナ特典（ロゴ掲載＆特別紹介）対象です！";
@@ -205,7 +203,7 @@
         }
 
         unitSelect.addEventListener('change', updateDisplay);
-        updateDisplay(); // 初期表示
+        updateDisplay();
 
         /**
          * 2. 規約スクロール判定
@@ -215,7 +213,6 @@
         const submitBtn = document.getElementById('submitBtn');
 
         terms.addEventListener('scroll', () => {
-            // スクロールが一番下に達したか判定 (遊びを持たせるため-5px)
             const isAtBottom = terms.scrollHeight - terms.scrollTop <= terms.clientHeight + 5;
             if (isAtBottom) {
                 agreeCheckbox.disabled = false;
@@ -227,17 +224,18 @@
         });
 
         /**
-         * 3. フォーム送信処理 (Googleスプレッドシート連携想定)
+         * 3. フォーム送信処理 (Google Apps Script連携)
          */
         const form = document.getElementById('sponsorshipForm');
         const successMessage = document.getElementById('successMessage');
 
-        // ※※※ Google Apps Scriptのデプロイ後に発行されるURLをここに貼る ※※※
+        // ★★★重要：デプロイした「ウェブアプリURL」をここに正しく貼り付けてください★★★
         const GAS_URL = "https://script.google.com/macros/s/AKfycbyqdtA7f160Pm6ixk83tCM92HxyW604iysRG6P0zQaffPoZFXlsALEysf4FitCv3Yqz/exec"; 
 
         form.addEventListener('submit', async (e) => {
             e.preventDefault();
             
+            // 二重送信防止
             submitBtn.disabled = true;
             submitBtn.textContent = "送信中...";
 
@@ -245,20 +243,26 @@
             const data = Object.fromEntries(formData.entries());
 
             try {
-                // 実際にはGASに送信。ここではシミュレーションとして1.5秒待機
-                // await fetch(GAS_URL, { method: 'POST', body: JSON.stringify(data) });
+                // GASへのリクエスト実行
+                // 'no-cors'モードを使用することでブラウザのCORS制限を回避しつつデータを送信します
+                await fetch(GAS_URL, { 
+                    method: 'POST', 
+                    body: JSON.stringify(data),
+                    mode: 'no-cors',
+                    headers: {
+                        'Content-Type': 'text/plain' // GAS側でparseするためにtext/plainとして送るのが安定します
+                    }
+                });
                 
-                console.log("送信データ:", data);
-                await new Promise(resolve => setTimeout(resolve, 1500));
-
+                // 送信成功時の処理
                 successMessage.classList.remove('hidden');
             } catch (error) {
-                alert("送信に失敗しました。もう一度お試しください。");
+                console.error("送信エラー:", error);
+                alert("送信中にエラーが発生しました。設定（GAS URL等）を確認してください。");
                 submitBtn.disabled = false;
                 submitBtn.textContent = "この内容で申し込む";
             }
         });
     </script>
-
 </body>
 </html>
