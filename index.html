@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>協賛申し込みフォーム | ポップに応援！</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'M PLUS Rounded 1c', sans-serif;
+            background-color: #f0f9ff;
+            background-image: radial-gradient(#e0f2fe 2px, transparent 2px);
+            background-size: 30px 30px;
+        }
+        .pop-card {
+            border: 4px solid #333;
+            box-shadow: 8px 8px 0px #333;
+            transition: transform 0.2s;
+        }
+        .pop-input {
+            border: 2px solid #333;
+            border-radius: 12px;
+        }
+        .pop-input:focus {
+            outline: none;
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.2);
+        }
+        .terms-box {
+            height: 200px;
+            overflow-y: scroll;
+            border: 2px solid #333;
+            background: #fff;
+        }
+        .btn-submit:disabled {
+            background-color: #ccc;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+        .benefit-badge {
+            animation: bounce 0.5s infinite alternate;
+        }
+        @keyframes bounce {
+            from { transform: translateY(0); }
+            to { transform: translateY(-5px); }
+        }
+        /* カスタムスクロールバー */
+        .terms-box::-webkit-scrollbar {
+            width: 10px;
+        }
+        .terms-box::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        .terms-box::-webkit-scrollbar-thumb {
+            background: #3b82f6;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body class="py-10 px-4">
+
+    <div class="max-w-2xl mx-auto">
+        <!-- ヘッダー -->
+        <div class="text-center mb-10">
+            <h1 class="text-4xl font-bold text-gray-800 mb-2">🌟 協賛パートナー大募集！</h1>
+            <p class="text-gray-600">あなたの応援が、私たちの力になります！</p>
+        </div>
+
+        <form id="sponsorshipForm" class="pop-card bg-white rounded-3xl p-8 space-y-6">
+            <!-- お名前 -->
+            <div>
+                <label class="block text-lg font-bold mb-2">ご担当者名 <span class="text-red-500 text-sm">必須</span></label>
+                <input type="text" name="name" required placeholder="例：田中 太郎" class="w-full p-4 pop-input text-lg">
+                <p class="text-xs text-gray-500 mt-1">※企業・団体名の場合は必須</p>
+            </div>
+
+            <!-- 企業名 -->
+            <div>
+                <label class="block text-lg font-bold mb-2">企業・団体名</label>
+                <input type="text" name="company" placeholder="例：株式会社クリエット" class="w-full p-4 pop-input text-lg">
+            </div>
+
+            <!-- メールアドレス -->
+            <div>
+                <label class="block text-lg font-bold mb-2">メールアドレス <span class="text-red-500 text-sm">必須</span></label>
+                <input type="email" name="email" required placeholder="例：info@creatte.jp" class="w-full p-4 pop-input text-lg">
+            </div>
+
+            <!-- 電話番号 -->
+            <div>
+                <label class="block text-lg font-bold mb-2">ご連絡先電話番号 <span class="text-red-500 text-sm">必須</span></label>
+                <input type="tel" name="phone" required placeholder="例：080-1234-5678" pattern="[0-9-]+" class="w-full p-4 pop-input text-lg">
+            </div>
+
+            <hr class="border-2 border-dashed border-gray-200 my-8">
+
+            <!-- 口数選択 -->
+            <div class="bg-yellow-50 p-6 rounded-2xl border-2 border-yellow-200">
+                <label class="block text-xl font-bold mb-4 text-yellow-800">ご希望の協賛口数</label>
+                <div class="flex items-center space-x-4">
+                    <select id="units" name="units" class="flex-1 p-4 pop-input text-xl font-bold bg-white">
+                        <!-- JSで1-100を生成 -->
+                    </select>
+                    <span class="text-xl font-bold">口</span>
+                </div>
+                <p class="mt-2 text-sm text-yellow-700">※1口 5,000円からお選びいただけます</p>
+            </div>
+
+            <!-- 合計金額表示 -->
+            <div class="flex justify-between items-center bg-gray-50 p-6 rounded-2xl border-2 border-gray-200">
+                <span class="text-lg font-bold text-gray-600">合計金額</span>
+                <span id="totalPrice" class="text-3xl font-bold text-blue-600">5,000円</span>
+            </div>
+
+            <!-- 特典表示エリア -->
+            <div id="benefitArea" class="hidden">
+                <div class="bg-pink-50 p-4 rounded-2xl border-2 border-pink-200 flex items-center">
+                    <span class="text-2xl mr-3 benefit-badge">🎁</span>
+                    <p id="benefitText" class="font-bold text-pink-700"></p>
+                </div>
+            </div>
+
+            <hr class="border-2 border-dashed border-gray-200 my-8">
+
+            <!-- 規約 -->
+            <div>
+                <label class="block text-lg font-bold mb-2 text-red-600">📜 協賛に関する同意事項</label>
+                <p class="text-xs text-gray-500 mb-2">※最後までスクロールすると同意チェックが可能になります</p>
+                <div id="terms" class="terms-box p-4 text-sm leading-relaxed text-gray-700 rounded-xl">
+                    <h3 class="font-bold mb-2">【協賛規約】</h3>
+                    <p>1. 目的：本協賛は、当プロジェクトの活動支援を目的とします。</p>
+                    <p>2. 支払方法：お申し込み後にお送りするメールに記載の銀行口座へ、1週間以内にお振込みください。</p>
+                    <p>3. 特典の適用：口数に応じた特典は、入金確認後に順次提供を開始いたします。</p>
+                    <p>4. キャンセル：入金後の返金には応じかねますので、あらかじめご了承ください。</p>
+                    <p>5. 個人情報：お預かりした個人情報は、本協賛に関する連絡および特典提供の目的にのみ使用いたします。</p>
+                    <p class="mt-4 font-bold text-center">--- 以下、詳細規定 ---</p>
+                    <p class="mt-2">あいうえお、かきくけこ。この文章はスクロールを促すためのダミーテキストです。規約の詳細はここに記載されます。スクロールを一番下まで進めてください。あいうえお、かきくけこ。あいうえお、かきくけこ。あいうえお、かきくけこ。あいうえお、かきくけこ。あいうえお、かきくけこ。あいうえお、かきくけこ。あいうえお、かきくけこ。あいうえお、かきくけこ。あいうえお、かきくけこ。あいうえお、かきくけこ。</p>
+                    <p class="mt-4 font-bold text-center">--- ここまでスクロールしてください ---</p>
+                </div>
+                
+                <label class="mt-4 flex items-center space-x-3 cursor-pointer">
+                    <input type="checkbox" id="agreeCheckbox" disabled class="w-6 h-6 pop-input cursor-pointer">
+                    <span class="font-bold text-gray-700">案内・同意事項を確認し、内容に同意します</span>
+                </label>
+            </div>
+
+            <!-- 送信ボタン -->
+            <button type="submit" id="submitBtn" disabled class="btn-submit w-full py-5 bg-blue-500 text-white text-2xl font-bold rounded-2xl pop-card hover:bg-blue-600 active:transform active:translate-y-1 transition-all">
+                この内容で申し込む
+            </button>
+        </form>
+
+        <!-- 完了メッセージ (初期は非表示) -->
+        <div id="successMessage" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 z-50">
+            <div class="bg-white pop-card rounded-3xl p-8 max-w-sm w-full text-center">
+                <div class="text-6xl mb-4">✅</div>
+                <h2 class="text-2xl font-bold mb-4">お申し込み完了！</h2>
+                <p class="text-gray-600 mb-6">自動返信メールを送信しました。振込先情報をご確認ください。</p>
+                <button onclick="location.reload()" class="w-full py-3 bg-gray-800 text-white font-bold rounded-xl">閉じる</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        /**
+         * 1. 口数選択の動的生成と金額・特典計算
+         */
+        const unitSelect = document.getElementById('units');
+        const totalPriceEl = document.getElementById('totalPrice');
+        const benefitArea = document.getElementById('benefitArea');
+        const benefitText = document.getElementById('benefitText');
+        const UNIT_PRICE = 5000;
+
+        // 1-100口のオプション生成
+        for (let i = 1; i <= 100; i++) {
+            const opt = document.createElement('option');
+            opt.value = i;
+            opt.textContent = i;
+            unitSelect.appendChild(opt);
+        }
+
+        function updateDisplay() {
+            const units = parseInt(unitSelect.value);
+            const total = units * UNIT_PRICE;
+            totalPriceEl.textContent = total.toLocaleString() + '円';
+
+            // 特典ロジック
+            let benefit = "";
+            if (units >= 10) {
+                benefit = "10口以上：プラチナ特典（ロゴ掲載＆特別紹介）対象です！";
+            } else if (units >= 5) {
+                benefit = "5口以上：SNS紹介特典対象です！";
+            } else if (units >= 2) {
+                benefit = "2口以上：HPサポート特典対象です！";
+            }
+
+            if (benefit) {
+                benefitArea.classList.remove('hidden');
+                benefitText.textContent = benefit;
+            } else {
+                benefitArea.classList.add('hidden');
+            }
+        }
+
+        unitSelect.addEventListener('change', updateDisplay);
+        updateDisplay(); // 初期表示
+
+        /**
+         * 2. 規約スクロール判定
+         */
+        const terms = document.getElementById('terms');
+        const agreeCheckbox = document.getElementById('agreeCheckbox');
+        const submitBtn = document.getElementById('submitBtn');
+
+        terms.addEventListener('scroll', () => {
+            // スクロールが一番下に達したか判定 (遊びを持たせるため-5px)
+            const isAtBottom = terms.scrollHeight - terms.scrollTop <= terms.clientHeight + 5;
+            if (isAtBottom) {
+                agreeCheckbox.disabled = false;
+            }
+        });
+
+        agreeCheckbox.addEventListener('change', () => {
+            submitBtn.disabled = !agreeCheckbox.checked;
+        });
+
+        /**
+         * 3. フォーム送信処理 (Googleスプレッドシート連携想定)
+         */
+        const form = document.getElementById('sponsorshipForm');
+        const successMessage = document.getElementById('successMessage');
+
+        // ※※※ Google Apps Scriptのデプロイ後に発行されるURLをここに貼る ※※※
+        const GAS_URL = "https://script.google.com/macros/s/AKfycbyqdtA7f160Pm6ixk83tCM92HxyW604iysRG6P0zQaffPoZFXlsALEysf4FitCv3Yqz/exec"; 
+
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            submitBtn.disabled = true;
+            submitBtn.textContent = "送信中...";
+
+            const formData = new FormData(form);
+            const data = Object.fromEntries(formData.entries());
+
+            try {
+                // 実際にはGASに送信。ここではシミュレーションとして1.5秒待機
+                // await fetch(GAS_URL, { method: 'POST', body: JSON.stringify(data) });
+                
+                console.log("送信データ:", data);
+                await new Promise(resolve => setTimeout(resolve, 1500));
+
+                successMessage.classList.remove('hidden');
+            } catch (error) {
+                alert("送信に失敗しました。もう一度お試しください。");
+                submitBtn.disabled = false;
+                submitBtn.textContent = "この内容で申し込む";
+            }
+        });
+    </script>
+
+</body>
+</html>
