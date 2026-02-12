@@ -62,22 +62,22 @@
 </head>
 <body class="min-h-screen py-8 md:py-16 px-4">
     <div class="max-w-4xl mx-auto">
-        <!-- Header outside the card for hierarchy -->
-        <header class="text-center mb-10">
-            <div class="inline-block px-4 py-1 rounded-full bg-sky-100 text-sky-600 font-bold text-xs mb-3 tracking-widest">
-                GUIDELINES
-            </div>
-            <h1 class="text-3xl md:text-4xl font-extrabold text-slate-800 leading-tight">
-                協賛に関するご案内・同意事項
-            </h1>
-        </header>
-
         <!-- Main Single Card -->
         <main class="pop-card p-8 md:p-12 relative overflow-hidden">
             <!-- Decorative light effect -->
             <div class="absolute -top-24 -right-24 w-48 h-48 bg-sky-100 rounded-full blur-3xl opacity-50"></div>
             
             <div class="relative z-10">
+                <!-- Header inside the card -->
+                <header class="text-center mb-8 border-b border-slate-100 pb-6">
+                    <div class="inline-block px-4 py-1 rounded-full bg-sky-100 text-sky-600 font-bold text-xs mb-3 tracking-widest">
+                        GUIDELINES
+                    </div>
+                    <h1 class="text-2xl md:text-3xl font-extrabold text-slate-800 leading-tight">
+                        協賛に関するご案内・同意事項
+                    </h1>
+                </header>
+
                 <p class="text-slate-500 mb-10 text-center text-sm md:text-base leading-relaxed">
                     株式会社クリエット（以下「当社」）の事業・プロジェクトへの協賛にあたり、<br class="hidden md:block">
                     以下の内容および注意事項を必ずご確認ください。
@@ -114,18 +114,53 @@
                     <!-- 3. 特典 -->
                     <div class="section-item flex gap-5">
                         <div class="section-icon h-fit"><i data-lucide="gift"></i></div>
-                        <div>
-                            <h2 class="text-lg font-bold text-slate-800 mb-2">3．協賛特典について</h2>
-                            <ul class="grid grid-cols-1 md:grid-cols-2 gap-3">
-                                <li class="bg-sky-50/50 p-3 rounded-xl border border-sky-100 flex items-center text-sm text-slate-700">
-                                    <i data-lucide="globe" class="w-4 h-4 mr-2 text-sky-500"></i>
-                                    Webサイトへのロゴ・名称掲載
-                                </li>
-                                <li class="bg-sky-50/50 p-3 rounded-xl border border-sky-100 flex items-center text-sm text-slate-700">
-                                    <i data-lucide="plus-circle" class="w-4 h-4 mr-2 text-sky-500"></i>
-                                    その他、当社が定める特典
-                                </li>
-                            </ul>
+                        <div class="w-full">
+                            <h2 class="text-lg font-bold text-slate-800 mb-4">3．協賛特典について</h2>
+                            <div class="space-y-3">
+                                <!-- 2口 -->
+                                <div class="bg-white border border-slate-100 rounded-xl p-4 shadow-sm flex flex-col md:flex-row md:items-center gap-3 transition hover:shadow-md">
+                                    <div class="bg-sky-100 text-sky-700 font-bold px-3 py-1 rounded-lg text-xs w-fit whitespace-nowrap">
+                                        2口 (10,000円)〜
+                                    </div>
+                                    <div class="flex items-center text-slate-700 font-medium text-sm">
+                                        <i data-lucide="monitor-play" class="w-5 h-5 mr-3 text-sky-500 flex-shrink-0"></i>
+                                        AIでのホームページ作成と提供
+                                    </div>
+                                </div>
+
+                                <!-- 10口 -->
+                                <div class="bg-white border border-slate-100 rounded-xl p-4 shadow-sm flex flex-col md:flex-row md:items-center gap-3 transition hover:shadow-md">
+                                    <div class="bg-indigo-100 text-indigo-700 font-bold px-3 py-1 rounded-lg text-xs w-fit whitespace-nowrap">
+                                        10口 (50,000円)〜
+                                    </div>
+                                    <div class="flex items-center text-slate-700 font-medium text-sm">
+                                        <i data-lucide="globe" class="w-5 h-5 mr-3 text-indigo-500 flex-shrink-0"></i>
+                                        Webサイトへのロゴ・名称掲載
+                                    </div>
+                                </div>
+
+                                <!-- 20口 -->
+                                <div class="bg-white border border-slate-100 rounded-xl p-4 shadow-sm flex flex-col md:flex-row md:items-center gap-3 transition hover:shadow-md">
+                                    <div class="bg-violet-100 text-violet-700 font-bold px-3 py-1 rounded-lg text-xs w-fit whitespace-nowrap">
+                                        20口 (100,000円)〜
+                                    </div>
+                                    <div class="flex items-center text-slate-700 font-medium text-sm">
+                                        <i data-lucide="presentation" class="w-5 h-5 mr-3 text-violet-500 flex-shrink-0"></i>
+                                        単発研修の実施
+                                    </div>
+                                </div>
+
+                                <!-- 30口 -->
+                                <div class="bg-white border border-slate-100 rounded-xl p-4 shadow-sm flex flex-col md:flex-row md:items-center gap-3 transition hover:shadow-md">
+                                    <div class="bg-fuchsia-100 text-fuchsia-700 font-bold px-3 py-1 rounded-lg text-xs w-fit whitespace-nowrap">
+                                        30口 (150,000円)〜
+                                    </div>
+                                    <div class="flex items-center text-slate-700 font-medium text-sm">
+                                        <i data-lucide="graduation-cap" class="w-5 h-5 mr-3 text-fuchsia-500 flex-shrink-0"></i>
+                                        Eラーニングシステム導入
+                                    </div>
+                                </div>
+                            </div>
                         </div>
                     </div>
 
